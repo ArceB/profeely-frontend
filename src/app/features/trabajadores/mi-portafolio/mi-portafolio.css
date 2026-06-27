@@ -1,0 +1,432 @@
+.mi-portafolio-page {
+    background: #f8fafc;
+    min-height: 100vh;
+    padding: 40px;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.mi-portafolio-page h1 {
+    color: #023047;
+    font-size: 2rem;
+    margin: 0 0 8px;
+}
+
+.mi-portafolio-page > p {
+    color: #475569;
+    margin: 0 0 30px;
+}
+
+/* ===== HEADER DE ACCIONES ===== */
+
+.acciones-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+}
+
+.btn-nuevo {
+    background: #219ebc;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 14px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-nuevo:hover {
+    background: #023047;
+    transform: translateY(-2px);
+}
+
+/* ===== CARD DE PROYECTO ===== */
+
+.portafolio-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.card-header h2 {
+    margin: 0;
+    color: #023047;
+    font-size: 1.4rem;
+}
+
+.fecha {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.portafolio-card > p {
+    color: #475569;
+    margin: 0 0 16px;
+    line-height: 1.6;
+}
+
+.sin-imagenes {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-top: 12px;
+}
+
+/* ===== GRID DE IMÁGENES ===== */
+
+.imagenes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.imagenes-grid img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.imagenes-grid img:hover {
+    transform: scale(1.03);
+}
+
+.mas-imagenes {
+    margin-top: 10px;
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* ===== ACCIONES DEL PROYECTO ===== */
+
+.acciones-proyecto {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-editar,
+.btn-eliminar {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn-editar {
+    background: #219ebc;
+    color: white;
+}
+
+.btn-eliminar {
+    background: #e63946;
+    color: white;
+}
+
+.btn-editar:hover,
+.btn-eliminar:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+/* ===== MODAL ===== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 48, 71, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.modal {
+    width: 90%;
+    max-width: 700px;
+    background: white;
+    border-radius: 28px;
+    padding: 30px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalOpen 0.25s ease;
+}
+
+@keyframes modalOpen {
+    from { opacity: 0; transform: scale(0.96) translateY(10px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+.modal::-webkit-scrollbar { width: 8px; }
+.modal::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 20px;
+}
+.modal::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.modal-header {
+    position: sticky;
+    top: -30px;
+    background: white;
+    padding-top: 10px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.modal-header h2 {
+    margin: 0 0 6px;
+    color: #023047;
+}
+
+.modal-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.modal-header button {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #023047;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.modal-header button:hover { background: #ffb703; }
+
+/* ===== CAMPOS DEL MODAL ===== */
+
+.campo {
+    margin-bottom: 22px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 10px;
+    color: #023047;
+    font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #dbe2ea;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: #219ebc;
+    box-shadow: 0 0 0 4px rgba(33, 158, 188, 0.12);
+}
+
+.campo input[type="file"] {
+    padding: 10px;
+    border-style: dashed;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+/* ===== PREVIEW DE IMÁGENES ===== */
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.preview-item {
+    position: relative;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+.btn-eliminar-imagen {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.95);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-eliminar-imagen:hover {
+    transform: scale(1.1);
+    background: #dc2626;
+}
+
+/* ===== ACCIONES DEL MODAL ===== */
+
+.acciones-modal {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.btn-guardar {
+    background: #219ebc;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 14px 28px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-guardar:hover:not(:disabled) {
+    background: #023047;
+    transform: translateY(-2px);
+}
+
+.btn-guardar:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ===== TOAST ===== */
+
+.toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-weight: 600;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    animation: slideIn 0.3s ease;
+}
+
+.toast-success { background: #22c55e; }
+.toast-error   { background: #ef4444; }
+
+.toast-icon { font-size: 1.1rem; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0);    }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 700px) {
+    .mi-portafolio-page {
+        padding: 20px 16px;
+    }
+
+    .mi-portafolio-page h1 {
+        font-size: 1.6rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .acciones-proyecto {
+        flex-wrap: wrap;
+    }
+
+    .btn-editar,
+    .btn-eliminar {
+        flex: 1;
+        text-align: center;
+    }
+
+    .modal {
+        padding: 20px 16px;
+        border-radius: 20px;
+        max-height: 95vh;
+    }
+
+    .modal-header {
+        top: -20px;
+    }
+
+    .acciones-modal {
+        justify-content: stretch;
+    }
+
+    .btn-guardar {
+        width: 100%;
+        text-align: center;
+    }
+
+    .toast {
+        top: auto;
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .imagenes-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .preview-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

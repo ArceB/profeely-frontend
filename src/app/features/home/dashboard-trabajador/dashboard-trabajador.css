@@ -1,0 +1,436 @@
+.dashboard-page {
+    background: #f8fafc;
+    min-height: 100vh;
+    padding: 40px;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+/* ===== HERO ===== */
+
+.dashboard-hero {
+    background: linear-gradient(135deg, #219ebc, #023047);
+    border-radius: 28px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.dashboard-hero h1 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.dashboard-hero p {
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+.btn-perfil {
+    background: #fb8500;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 14px 28px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+.btn-perfil:hover {
+    background: #ffb703;
+}
+
+/* ===== STATS ===== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.stat-icon {
+    font-size: 2rem;
+}
+
+.stat-card h2 {
+    color: #023047;
+    margin: 15px 0 10px;
+}
+
+.stat-card p {
+    color: #64748b;
+    margin: 0;
+}
+
+/* ===== GRID DE CARDS ===== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h2 {
+    color: #023047;
+    margin: 0 0 20px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+}
+
+/* ===== PERFIL ===== */
+
+.perfil-header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.foto-perfil {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #e6f2ff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.avatar-perfil {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #219ebc, #023047);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.btn-camara {
+    position: absolute;
+    right: calc(50% - 62px);
+    bottom: 4px;
+    width: 44px;
+    height: 44px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #219ebc;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 8px 20px rgba(2, 48, 71, 0.25);
+    transition: all 0.25s ease;
+}
+
+.btn-camara:hover {
+    background: #023047;
+    transform: scale(1.08);
+}
+
+.btn-camara:active {
+    transform: scale(0.95);
+}
+
+.barra-progreso {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progreso {
+    height: 100%;
+    background: linear-gradient(90deg, #219ebc, #fb8500);
+    transition: width 0.3s;
+}
+
+.porcentaje {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.estado-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.acciones-perfil {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn-completar {
+    background: #fb8500;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 22px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-completar:hover {
+    background: #ffb703;
+}
+
+.btn-portafolio {
+    background: #219ebc;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 22px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-portafolio:hover {
+    background: #023047;
+}
+
+/* ===== SOLICITUDES ===== */
+
+.solicitud-item {
+    background: #f8fafc;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.solicitud-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.solicitud-item h4 {
+    margin: 0 0 10px;
+    color: #023047;
+    font-size: 1rem;
+}
+
+.solicitud-item p {
+    margin: 0 0 14px;
+    color: #64748b;
+    line-height: 1.5;
+    font-size: 0.95rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.estado {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.estado.pendiente  { background: #fff7ed; color: #fb8500; }
+.estado.aceptada   { background: #ecfdf5; color: #16a34a; }
+.estado.rechazada  { background: #fef2f2; color: #dc2626; }
+.estado.finalizada { background: #e0f2fe; color: #0284c7; }
+
+.btn-ver-todas {
+    width: 100%;
+    margin-top: 20px;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    background: #219ebc;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-ver-todas:hover {
+    background: #023047;
+    transform: translateY(-2px);
+}
+
+/* ===== RESEÑAS ===== */
+
+.resena-item {
+    background: #f8fafc;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.resena-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.resena-header h4 {
+    margin: 0;
+    color: #023047;
+    font-size: 1rem;
+}
+
+.estrellas {
+    color: #ffb703;
+    font-size: 1rem;
+}
+
+.resena-item p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+}
+
+.resena-item small {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+/* ===== VACÍOS ===== */
+
+.sin-solicitudes {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.icono-vacio {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1100px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* La tercera card ocupa el ancho completo */
+    .dashboard-grid .dashboard-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard-page {
+        padding: 24px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-page {
+        padding: 16px;
+    }
+
+    .dashboard-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 28px 24px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .btn-perfil {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dashboard-stats {
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        padding: 20px 14px;
+        border-radius: 18px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .dashboard-grid .dashboard-card:last-child {
+        grid-column: auto;
+    }
+
+    .dashboard-card {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .acciones-perfil {
+        flex-direction: column;
+    }
+
+    .btn-completar,
+    .btn-portafolio {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 400px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card h2 {
+        font-size: 1.2rem;
+    }
+}

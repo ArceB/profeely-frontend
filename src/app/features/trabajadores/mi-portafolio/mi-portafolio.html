@@ -1,0 +1,251 @@
+<div
+  *ngIf="toastMsg"
+  class="toast"
+  [class.toast-success]="toastTipo === 'success'"
+  [class.toast-error]="toastTipo === 'error'"
+>
+  <span class="toast-icon">
+    {{ toastTipo === 'success' ? '✓' : '⚠' }}
+  </span>
+
+  <span>
+    {{ toastMsg }}
+  </span>
+</div>
+
+<section class="mi-portafolio-page">
+
+  <h1>
+    Mi Portafolio
+  </h1>
+
+  <div
+    *ngIf="portafolios.length === 0">
+
+    Aún no has agregado proyectos.
+
+  </div>
+
+  <div class="acciones-header">
+
+    <button
+      class="btn-nuevo"
+      (click)="abrirModalNuevoProyecto()">
+
+      + Nuevo proyecto
+
+    </button>
+
+  </div>
+
+  <div
+    class="portafolio-card"
+    *ngFor="let p of portafolios">
+
+    <div class="card-header">
+      <h2>
+        {{ p.titulo }}
+      </h2>
+
+      <div class="fecha">
+        {{ p.fechaCreacion | date:'dd/MM/yyyy' }}
+      </div>
+
+    </div>
+
+    <p>
+      {{ p.descripcion }}
+    </p>
+
+    <div
+      class="imagenes-grid"
+      *ngIf="p.imagenes.length > 0">
+
+      <img
+        *ngFor="let img of p.imagenes"
+        [src]="img.urlArchivo"
+        [alt]="p.titulo">
+
+    </div>
+
+    <div
+      class="sin-imagenes"
+      *ngIf="p.imagenes.length === 0">
+
+      Sin imágenes
+
+    </div>
+
+    <div class="acciones-proyecto">
+
+      <button
+        class="btn-editar"
+        (click)="abrirEditarProyecto(p)">
+
+        ✏️ Editar
+
+      </button>
+
+      <button
+        class="btn-eliminar"
+        (click)="eliminarProyecto(p.id)">
+
+        🗑️ Eliminar
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <div
+    class="modal-overlay"
+    *ngIf="mostrarModalNuevoProyecto"
+    (click)="cerrarModalNuevoProyecto()">
+
+    <div
+      class="modal"
+      (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+
+        <div>
+          <h2>
+            {{
+              modoEdicion
+                ? 'Editar proyecto'
+                : 'Nuevo proyecto'
+            }}
+          </h2>
+
+          <p>
+            Agrega un trabajo realizado para mostrar tu experiencia.
+          </p>
+        </div>
+
+        <button
+          (click)="cerrarModalNuevoProyecto()">
+
+          ✕
+
+        </button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div class="campo">
+
+          <label>
+            Título del proyecto
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="titulo">
+
+        </div>
+
+        <div class="campo">
+
+          <label>
+            Descripción
+          </label>
+
+          <textarea
+            rows="5"
+            [(ngModel)]="descripcion">
+        </textarea>
+
+        </div>
+
+        <div class="campo">
+
+          <label>
+            Imágenes del proyecto
+          </label>
+
+          <div
+            class="preview-grid"
+            *ngIf="imagenesExistentes.length">
+
+            <div
+              class="preview-item"
+              *ngFor="let img of imagenesExistentes">
+
+              <img
+                [src]="img.urlArchivo">
+
+              <button
+                type="button"
+                class="btn-eliminar-imagen"
+                (click)="eliminarImagenExistente(img.id)">
+
+                ✕
+
+              </button>
+
+            </div>
+
+          </div>
+
+          <input
+            type="file"
+            multiple
+            accept="image/*"
+            (change)="seleccionarImagenes($event)">
+
+          <div
+            class="preview-grid"
+            *ngIf="previewImagenesNuevas.length">
+
+            <div
+              class="preview-item"
+              *ngFor="let img of previewImagenesNuevas;
+              let i = index">
+
+              <img [src]="img">
+
+              <button
+                type="button"
+                class="btn-eliminar-imagen"
+                (click)="eliminarImagenNueva(i)">
+
+                ✕
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+
+        </div>
+
+        <div class="acciones-modal">
+
+          <button
+            class="btn-guardar"
+            (click)="modoEdicion ? actualizarProyecto() : crearProyecto()"
+            [disabled]="guardando">
+
+            <h2>
+              {{
+                modoEdicion
+                  ? 'Editar proyecto'
+                  : 'Nuevo proyecto'
+              }}
+            </h2>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

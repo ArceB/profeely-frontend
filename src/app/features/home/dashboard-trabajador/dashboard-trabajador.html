@@ -1,0 +1,309 @@
+<section class="dashboard-page">
+
+  <section class="dashboard-hero">
+
+    <div>
+
+      <h1>
+        Hola, {{ trabajador?.nombre || 'Trabajador' }} 👋
+      </h1>
+
+
+      <p>
+        Administra tu perfil profesional y mantente al día con tus solicitudes.
+      </p>
+
+    </div>
+
+    <button
+      class="btn-perfil"
+      [disabled]="!trabajador"
+      (click)="verPerfil()">
+
+      Vista previa de mi perfil
+
+    </button>
+
+  </section>
+
+  <section class="dashboard-stats">
+
+    <div class="stat-card">
+
+      <span class="stat-icon">
+        ⭐
+      </span>
+
+      <h2>
+        {{ trabajador?.calificacionPromedio || 0 }}
+      </h2>
+
+      <p>
+        Calificación
+      </p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span class="stat-icon">
+        ✓
+      </span>
+
+      <h2>
+        {{ trabajador?.verificado ? 'Sí' : 'No' }}
+      </h2>
+
+      <p>
+        Verificado
+      </p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span class="stat-icon">
+        💼
+      </span>
+
+      <h2>
+        {{ trabajador?.aniosExperiencia || 0 }}
+      </h2>
+
+      <p>
+        Años de experiencia
+      </p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span class="stat-icon">
+        🛠️
+      </span>
+
+      <h2>
+        {{ trabajador?.especialidades?.length || 0 }}
+      </h2>
+
+      <p>
+        Especialidades
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="dashboard-grid">
+
+    <div class="dashboard-card">
+
+      <h2>
+        Tu perfil profesional
+      </h2>
+
+      <div class="perfil-header">
+
+        <img
+          *ngIf="trabajador?.fotoPerfil"
+          [src]="trabajador?.fotoPerfil"
+          alt="Foto de perfil"
+          class="foto-perfil">
+
+        <div
+          *ngIf="!trabajador?.fotoPerfil"
+          class="avatar-perfil">
+
+          {{ trabajador?.nombre?.charAt(0) || 'T' }}
+
+        </div>
+
+        <button
+          class="btn-camara"
+          (click)="inputFoto.click()">
+
+          <span class="material-icons">
+    photo_camera
+  </span>
+
+        </button>
+
+        <input
+          #inputFoto
+          type="file"
+          accept="image/*"
+          hidden
+          (change)="seleccionarFoto($event)">
+
+      </div>
+
+      <div class="barra-progreso">
+
+        <div
+          class="progreso"
+          [style.width.%]="porcentajePerfil()">
+
+        </div>
+
+      </div>
+
+      <p class="porcentaje">
+        {{ porcentajePerfil() }}% completado
+      </p>
+
+      <div class="estado-perfil">
+
+        <div>
+          {{ trabajador?.fotoPerfil ? '✅' : '⭕' }}
+          Foto de perfil
+        </div>
+
+        <div>
+          {{ trabajador?.descripcion ? '✅' : '⭕' }}
+          Descripción profesional
+        </div>
+
+        <div>
+          {{ trabajador?.especialidades?.length ? '✅' : '⭕' }}
+          Especialidades
+        </div>
+
+      </div>
+
+      <div class="acciones-perfil">
+        <button
+          class="btn-completar"
+          (click)="completarPerfil()">
+          Completar perfil
+        </button>
+
+        <button
+          class="btn-portafolio"
+          (click)="irMiPortafolio()">
+          Administrar portafolio
+        </button>
+      </div>
+
+    </div>
+
+    <div class="dashboard-card">
+
+      <h2>Solicitudes recientes</h2>
+
+      <ng-container *ngIf="solicitudesRecientes.length > 0; else sinSolicitudes">
+
+        <div
+          class="solicitud-item"
+          *ngFor="let solicitud of solicitudesRecientes">
+
+          <h4>
+            {{ solicitud.clienteNombre }}
+          </h4>
+
+          <p>
+            {{ solicitud.descripcion }}
+          </p>
+
+          <span
+            class="estado"
+            [ngClass]="solicitud.estado.toLowerCase()">
+            {{ solicitud.estado }}
+          </span>
+
+        </div>
+
+        <button
+          class="btn-ver-todas"
+          (click)="verTodasSolicitudes()">
+
+          Ver todas
+
+        </button>
+
+      </ng-container>
+
+      <ng-template #sinSolicitudes>
+        <div class="sin-solicitudes">
+          <div class="icono-vacio">
+            📩
+          </div>
+
+          <p>
+            Aún no tienes solicitudes.
+          </p>
+        </div>
+      </ng-template>
+
+    </div>
+
+    <div class="dashboard-card">
+
+      <h2>
+        Reseñas recientes
+      </h2>
+
+      <ng-container
+        *ngIf="calificacionesRecientes.length > 0;
+           else sinResenas">
+
+        <div
+          class="resena-item"
+          *ngFor="let r of calificacionesRecientes">
+
+          <div class="resena-header">
+
+            <h4>
+              {{ r.clienteNombre }}
+            </h4>
+
+            <div class="estrellas">
+
+          <span *ngFor="let i of [1,2,3,4,5]">
+            {{ i <= r.estrellas ? '★' : '☆' }}
+          </span>
+
+            </div>
+
+          </div>
+
+          <p *ngIf="r.comentario">
+            {{ r.comentario }}
+          </p>
+
+          <small>
+            {{ r.fechaCalificacion | date:'dd/MM/yyyy' }}
+          </small>
+
+        </div>
+
+        <button
+          class="btn-ver-todas"
+          (click)="verTodasResenas()">
+
+          Ver todas
+
+        </button>
+
+      </ng-container>
+
+      <ng-template #sinResenas>
+
+        <div class="sin-solicitudes">
+
+          <div class="icono-vacio">
+            ⭐
+          </div>
+
+          <p>
+            Aún no tienes reseñas.
+          </p>
+
+        </div>
+
+      </ng-template>
+
+    </div>
+
+  </section>
+
+</section>

@@ -1,0 +1,234 @@
+<!-- TOAST DE ERROR -->
+<div
+  class="toast"
+  *ngIf="errorMsg"
+  (click)="errorMsg = ''">
+
+  <span class="toast-icon">⚠️</span>
+  <span>{{ errorMsg }}</span>
+
+</div>
+
+<div class="registro-layout">
+
+  <!-- FORMULARIO -->
+  <div class="registro-left">
+
+    <div class="registro-card">
+
+      <h1>Crear cuenta</h1>
+
+      <p class="registro-subtitle">
+        Únete a Profeely
+      </p>
+
+      <div class="form-grid">
+
+        <div class="campo">
+          <label>Nombre</label>
+
+          <input
+            id="nombre"
+            type="text"
+            placeholder="Tu nombre"
+            [(ngModel)]="nombre">
+        </div>
+
+        <div class="campo">
+          <label>Apellido</label>
+
+          <input
+            id="apellido"
+            type="text"
+            placeholder="Tu apellido"
+            [(ngModel)]="apellido">
+        </div>
+
+      </div>
+
+      <div class="campo">
+        <label>Correo electrónico</label>
+
+        <input
+          id="email"
+          type="email"
+          placeholder="tucorreo@ejemplo.com"
+          [(ngModel)]="email">
+      </div>
+
+      <div class="campo">
+        <label>Teléfono</label>
+
+        <input
+          id="telefono"
+          type="text"
+          placeholder="5511223344"
+          [(ngModel)]="telefono">
+      </div>
+
+      <div class="form-grid">
+
+        <div class="campo">
+
+          <label>Contraseña</label>
+
+          <div class="input-password-wrap">
+
+            <input
+              id="password"
+              [type]="mostrarPassword ? 'text' : 'password'"
+              placeholder="Tu contraseña"
+              [(ngModel)]="password">
+
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="mostrarPassword = !mostrarPassword">
+
+              {{ mostrarPassword ? '🙈' : '👁️' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="campo">
+
+          <label>Confirmar contraseña</label>
+
+          <div class="input-password-wrap">
+
+            <input
+              placeholder="Tu contraseña"
+              [type]="mostrarConfirmarPassword ? 'text' : 'password'"
+              [(ngModel)]="confirmarPassword">
+
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="mostrarConfirmarPassword = !mostrarConfirmarPassword">
+
+              {{ mostrarConfirmarPassword ? '🙈' : '👁️' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="campo">
+
+        <label>
+          Tipo de cuenta
+        </label>
+
+        <div class="roles">
+
+          <button
+            type="button"
+            class="rol-card"
+            [class.selected]="rol === 'CLIENTE'"
+            (click)="seleccionarRol('CLIENTE')">
+
+            👤
+            <span>Cliente</span>
+
+          </button>
+
+          <button
+            type="button"
+            class="rol-card"
+            [class.selected]="rol === 'EMPRESA'"
+            (click)="seleccionarRol('EMPRESA')">
+
+            🏢
+            <span>Empresa</span>
+
+          </button>
+
+          <button
+            type="button"
+            class="rol-card"
+            [class.selected]="rol === 'TRABAJADOR'"
+            (click)="seleccionarRol('TRABAJADOR')">
+
+            🔨
+            <span>Trabajador</span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <button
+        class="btn-registrar"
+        (click)="registrar()"
+        [disabled]="cargando">
+
+        {{
+          cargando
+            ? 'Creando cuenta...'
+            : 'Continuar'
+        }}
+
+      </button>
+
+      <p class="login-link">
+
+        ¿Ya tienes cuenta?
+
+        <a routerLink="/login">
+          Inicia sesión
+        </a>
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- DECORATIVO -->
+  <div class="registro-right">
+
+    <div class="registro-right-content">
+
+      <div class="brand">
+        <img
+          src="images/logo.png"
+          alt="Profeely"
+          class="brand-logo"
+          routerLink="/">
+      </div>
+
+      <h2>
+        Encuentra o ofrece servicios profesionales en tu alcaldía
+      </h2>
+
+      <ul class="beneficios">
+
+        <li>
+          <span class="beneficio-icon">✓</span>
+          Profesionales verificados
+        </li>
+
+        <li>
+          <span class="beneficio-icon">✓</span>
+          Solicitudes de servicio seguras
+        </li>
+
+        <li>
+          <span class="beneficio-icon">✓</span>
+          Conecta con clientes y empresas
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,451 @@
+<div class="toast success" *ngIf="successMsg">
+  <span>✅</span>
+  <span>{{ successMsg }}</span>
+</div>
+
+<div class="toast error" *ngIf="errorMsg">
+  <span>⚠️</span>
+  <span>{{ errorMsg }}</span>
+</div>
+
+<div *ngIf="trabajador" class="perfil-container">
+
+  <!-- HEADER -->
+  <section class="perfil-header">
+
+    <div class="header-left">
+
+      <div class="avatar-wrap">
+        <img
+          *ngIf="trabajador.fotoPerfil"
+          [src]="trabajador.fotoPerfil"
+          [alt]="trabajador.nombre"
+          class="avatar-img">
+
+        <div class="avatar-iniciales" *ngIf="!trabajador.fotoPerfil">
+          {{ trabajador.nombre.charAt(0) }}
+        </div>
+      </div>
+
+      <div class="info-principal">
+
+        <h1>{{ trabajador.nombre }} {{ trabajador.apellido }}</h1>
+
+
+
+        <div class="meta">
+          <span>{{ trabajador.aniosExperiencia }} años de experiencia</span>
+          <span>📍 {{ trabajador.alcaldia }}</span>
+          <span class="verificado" *ngIf="trabajador.verificado">
+            ✓ Verificado
+          </span>
+        </div>
+
+        <div class="rating">
+          <span class="estrellas">★★★★★</span>
+          <span class="rating-texto">
+            {{ trabajador.calificacionPromedio }}
+            ({{ trabajador.totalCalificaciones }} calificaciones)
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div
+      class="header-right"
+      *ngIf="!esPropietarioPerfil">
+
+      <button
+        class="btn-favorito"
+        *ngIf="
+      usuarioActual?.rol === 'CLIENTE' ||
+      usuarioActual?.rol === 'EMPRESA'
+    "
+        (click)="toggleFavorito()">
+
+        {{ esFavorito ? '🩷' : '🤍' }}
+
+      </button>
+
+      <button
+        class="btn-principal"
+        (click)="abrirModalSolicitud()">
+
+        Solicitar servicio
+
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button
+      class="tab"
+      [class.active]="tabActivo === 'informacion'"
+      (click)="tabActivo = 'informacion'">
+      Información
+    </button>
+    <button
+      class="tab"
+      [class.active]="tabActivo === 'portafolio'"
+      (click)="tabActivo = 'portafolio'">
+      Portafolio ({{ totalImagenes }})
+    </button>
+    <button
+      class="tab"
+      [class.active]="tabActivo === 'opiniones'"
+      (click)="tabActivo = 'opiniones'">
+      Opiniones ({{ trabajador.totalCalificaciones || 0 }})
+    </button>
+  </nav>
+
+  <!-- CUERPO -->
+  <div class="contenido">
+
+    <!-- COLUMNA PRINCIPAL -->
+    <div class="main-column">
+
+      <!-- TAB: Información -->
+      <div *ngIf="tabActivo === 'informacion'">
+
+        <div class="card">
+          <h2>Sobre mí</h2>
+          <p>{{ trabajador.descripcion }}</p>
+        </div>
+
+        <div class="card" *ngIf="totalImagenes > 0">
+          <h2>Portafolio</h2>
+          <div class="portafolio-grid">
+            <img
+              *ngFor="let img of imagenesPreview"
+              [src]="img.urlArchivo"
+              [alt]="img.titulo"
+              class="portafolio-img">
+          </div>
+          <button class="btn-link" (click)="tabActivo = 'portafolio'">
+            Ver portafolio completo
+          </button>
+        </div>
+
+        <div class="card" *ngIf="totalImagenes === 0">
+          <h2>Portafolio</h2>
+          <p class="vacio">Aún no hay trabajos publicados.</p>
+        </div>
+
+      </div>
+
+      <!-- TAB: Portafolio -->
+      <div *ngIf="tabActivo === 'portafolio'">
+
+        <div *ngIf="esPropietarioPerfil" class="card">
+          <button
+
+            class="btn-principal"
+            (click)="irMiPortafolio()">
+
+            Administrar portafolio
+
+          </button>
+        </div>
+
+        <div *ngIf="totalImagenes > 0">
+          <div class="card" *ngFor="let portafolio of portafolios">
+
+            <div class="card-header-portafolio">
+
+              <h2>{{ portafolio.titulo }}</h2>
+
+              <span class="fecha-proyecto">
+      {{ portafolio.fechaCreacion | date:'dd/MM/yyyy' }}
+    </span>
+
+            </div>
+
+            <p *ngIf="portafolio.descripcion">
+              {{ portafolio.descripcion }}
+            </p>
+
+            <div class="portafolio-grid">
+              <img
+                *ngFor="let img of portafolio.imagenes"
+                [src]="img.urlArchivo"
+                [alt]="portafolio.titulo"
+                class="portafolio-img">
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card" *ngIf="totalImagenes === 0">
+          <p class="vacio">Aún no hay trabajos publicados.</p>
+        </div>
+
+      </div>
+
+      <!-- TAB: Opiniones -->
+      <div *ngIf="tabActivo === 'opiniones'">
+        <div class="card opiniones-header">
+
+          <div>
+            <h2>Opiniones</h2>
+
+            <p class="subtitulo-opiniones">
+              {{ trabajador.totalCalificaciones }}
+              reseñas de clientes
+            </p>
+          </div>
+
+          <button
+            *ngIf="!esPropietarioPerfil"
+            class="btn-principal"
+            (click)="abrirModalCalificacion()">
+
+            ✍️ Escribir reseña
+
+          </button>
+
+        </div>
+
+        <div
+          class="card"
+          *ngIf="calificaciones.length === 0">
+
+          <div class="sin-opiniones">
+
+            <div class="icono-vacio">
+              ⭐
+            </div>
+
+            <h3>
+              Aún no hay reseñas
+            </h3>
+
+            <p>
+              Este trabajador todavía no ha recibido opiniones.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div
+          class="card opinion-card"
+          *ngFor="let c of calificaciones">
+
+          <div class="opinion-header">
+
+            <div class="opinion-usuario">
+
+              <div class="avatar-opinion">
+                {{ c.clienteNombre.charAt(0) }}
+              </div>
+
+              <div>
+
+                <h3>
+                  {{ c.clienteNombre }}
+                </h3>
+
+                <span class="fecha-opinion">
+                  {{ c.fechaCalificacion | date:'dd/MM/yyyy' }}
+                </span>
+
+              </div>
+
+            </div>
+
+            <div class="estrellas-opinion">
+              <span *ngFor="let i of [1,2,3,4,5]">
+                {{ i <= c.estrellas ? '★' : '☆' }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <div
+            class="acciones-opinion"
+            *ngIf="usuarioActual?.id === c.clienteId">
+
+            <button (click)="editarCalificacion(c)">
+              ✏️ Editar
+            </button>
+
+            <button (click)="eliminarCalificacion(c.id)">
+              🗑️ Eliminar
+            </button>
+
+          </div>
+
+          <div class="opinion-header">
+
+            <div class="estrellas-opinion">
+
+            </div>
+
+          </div>
+
+          <p
+            *ngIf="c.comentario"
+            class="comentario-opinion">
+
+            {{ c.comentario }}
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="card">
+        <h3>Especialidades</h3>
+        <ul class="lista-especialidades">
+          <li *ngFor="let e of trabajador.especialidades">
+            <span class="icono-esp">
+              {{ obtenerIconoEspecialidad(e.nombre) }}
+            </span>
+            {{ e.nombre }}
+          </li>
+        </ul>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<div
+  class="modal-backdrop"
+  *ngIf="mostrarModalSolicitud">
+
+  <div class="modal-solicitud">
+
+    <h2>Solicitar servicio</h2>
+
+    <div class="campo">
+      <label>Describe el trabajo que necesitas</label>
+
+      <textarea
+        rows="5"
+        [(ngModel)]="descripcionSolicitud">
+      </textarea>
+    </div>
+
+    <div class="campo">
+      <label>Fecha deseada</label>
+
+      <input
+        type="date"
+        [(ngModel)]="fechaDeseada">
+    </div>
+
+    <div class="campo">
+      <label>Presupuesto aproximado</label>
+
+      <input
+        type="number"
+        [(ngModel)]="presupuesto">
+    </div>
+
+    <div class="acciones-modal">
+
+      <button
+        class="btn-secundario"
+        (click)="cerrarModalSolicitud()">
+        Cancelar
+      </button>
+
+      <button
+        class="btn-principal"
+        [disabled]="enviandoSolicitud"
+        (click)="enviarSolicitud()">
+
+        {{ enviandoSolicitud
+        ? 'Enviando...'
+        : 'Enviar solicitud' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div
+  class="modal-backdrop"
+  *ngIf="mostrarModalCalificacion">
+
+  <div class="modal-solicitud">
+
+    <h2>Escribir reseña</h2>
+
+    <div class="campo">
+
+      <label>Calificación</label>
+
+      <div class="selector-estrellas">
+
+        <span
+          *ngFor="let i of [1,2,3,4,5]"
+          (click)="estrellasSeleccionadas = i">
+
+          {{ i <= estrellasSeleccionadas ? '★' : '☆' }}
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="campo">
+
+      <label>Comentario</label>
+
+      <textarea
+        rows="5"
+        [(ngModel)]="comentarioCalificacion">
+      </textarea>
+
+    </div>
+
+    <div class="acciones-modal">
+
+      <button
+        class="btn-secundario"
+        (click)="cerrarModalCalificacion()">
+
+        Cancelar
+
+      </button>
+
+      <button
+        class="btn-principal"
+        [disabled]="enviandoCalificacion"
+        (click)="enviarCalificacion()">
+
+        {{
+          enviandoCalificacion
+            ? 'Guardando...'
+            : modoEdicionCalificacion
+              ? 'Actualizar reseña'
+              : 'Enviar reseña'
+        }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

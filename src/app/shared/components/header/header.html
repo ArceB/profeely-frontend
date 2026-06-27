@@ -1,0 +1,143 @@
+<header class="landing-header">
+
+  <div class="header-logo">
+    <img
+      src="images/logo.png"
+      alt="Profeely"
+      routerLink="/">
+  </div>
+
+  <!-- Buscador compacto: visible solo para CLIENTE/EMPRESA y fuera de la landing -->
+  <div
+    class="header-buscador"
+    *ngIf="(esCliente || esEmpresa) && !esLanding">
+
+    <div class="header-campo">
+      <select [(ngModel)]="especialidadSeleccionada">
+        <option value="">¿Qué servicio?</option>
+        <option
+          *ngFor="let especialidad of especialidades"
+          [value]="especialidad.id">
+          {{ especialidad.nombre }}
+        </option>
+      </select>
+    </div>
+
+    <div class="header-campo">
+      <select [(ngModel)]="alcaldiaSeleccionada">
+        <option value="">¿Dónde?</option>
+        <option
+          *ngFor="let alcaldia of alcaldias"
+          [value]="alcaldia.id">
+          {{ alcaldia.nombre }}
+        </option>
+      </select>
+    </div>
+
+    <button class="header-buscar-btn" (click)="buscar()">
+      🔍 Buscar
+    </button>
+
+  </div>
+
+  <div class="header-actions">
+
+    <ng-container *ngIf="!usuario(); else usuarioAutenticado">
+
+      <button
+        class="btn-principal"
+        routerLink="/registro">
+        Regístrate gratis
+      </button>
+
+      <button
+        class="btn-secundario"
+        routerLink="/login">
+        Iniciar sesión
+      </button>
+
+    </ng-container>
+
+    <ng-template #usuarioAutenticado>
+
+      <div class="cuenta-menu">
+
+        <button
+          class="btn-cuenta"
+          (click)="toggleMenuCuenta()">
+            <span class="usuario-avatar">
+              👤
+            </span>
+          <span>
+              {{ usuario()?.nombre }}
+            </span>
+
+          <svg
+            class="chevron"
+            [class.abierto]="menuCuentaAbierto"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24">
+
+            <path
+              d="M6 9l6 6 6-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div
+          class="dropdown-cuenta"
+          *ngIf="menuCuentaAbierto">
+
+          <button
+            *ngIf="esTrabajador"
+            class="dropdown-item"
+            (click)="irConfiguracion()">
+
+            ⚙️ Configuración de la cuenta
+
+          </button>
+
+          <button
+            class="dropdown-item"
+            *ngIf="
+    usuario()?.rol === 'CLIENTE' ||
+    usuario()?.rol === 'EMPRESA'
+  "
+            routerLink="/especialistas-guardados">
+
+            🩷 Especialistas guardados
+
+          </button>
+
+          <button
+            class="dropdown-item"
+            (click)="irMisSolicitudes()">
+
+            📋 Mis solicitudes
+
+          </button>
+
+          <hr>
+
+          <button
+            class="dropdown-item logout"
+            (click)="logout()">
+
+            🚪 Cerrar sesión
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </ng-template>
+
+  </div>
+
+</header>

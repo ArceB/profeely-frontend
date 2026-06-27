@@ -1,0 +1,240 @@
+.solicitudes-page {
+    background: #f8fafc;
+    min-height: 100vh;
+    padding: 40px;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.header {
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    color: #023047;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #64748b;
+}
+
+.solicitud-card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 25px;
+
+    box-shadow:
+            0 10px 30px rgba(0,0,0,.08);
+
+    transition: .2s;
+}
+
+.solicitud-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+            0 20px 40px rgba(0,0,0,.12);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.card-header h2 {
+    margin: 0;
+    color: #023047;
+}
+
+.fecha {
+    color: #64748b;
+    font-size: .9rem;
+}
+
+.descripcion {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 18px;
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.info-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    color: #64748b;
+    font-size: .9rem;
+    margin-bottom: 6px;
+}
+
+.estado {
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.estado.pendiente {
+    background: #fff7ed;
+    color: #fb8500;
+}
+
+.estado.aceptada {
+    background: #ecfdf5;
+    color: #16a34a;
+}
+
+.estado.rechazada {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.estado.finalizada {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.empty-state {
+    background: white;
+    border-radius: 24px;
+    padding: 70px 40px;
+    text-align: center;
+
+    box-shadow:
+            0 10px 30px rgba(0,0,0,.08);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.empty-state h2 {
+    color: #023047;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    color: #64748b;
+}
+
+.nombre-trabajador {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    text-align: left;
+    color: #023047;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.nombre-trabajador:hover {
+    color: #219ebc;
+    text-decoration: underline;
+}
+
+.telefono-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-whatsapp {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #25d366;
+    color: white;
+    font-size: 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.08);
+    background: #1ebe5d;
+}
+
+.btn-whatsapp img {
+    width: 18px;
+    height: 18px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .solicitudes-page {
+        padding: 24px 16px;
+    }
+
+    .header h1 {
+        font-size: 1.6rem;
+    }
+
+    .solicitud-card {
+        padding: 20px;
+    }
+
+    .info-grid {
+        gap: 20px;
+    }
+
+    .empty-state {
+        padding: 50px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-header {
+        flex-direction: column;
+    }
+
+    .estado {
+        align-self: flex-start;
+    }
+
+    .info-grid {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nombre-trabajador {
+        font-size: 1.05rem;
+    }
+
+    .empty-state {
+        padding: 40px 20px;
+    }
+
+    .empty-icon {
+        font-size: 3rem;
+    }
+}

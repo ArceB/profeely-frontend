@@ -1,0 +1,109 @@
+<section class="solicitudes-page">
+
+  <div class="header">
+    <h1>Mis solicitudes</h1>
+    <p>
+      Da seguimiento a las solicitudes que has enviado a los trabajadores.
+    </p>
+  </div>
+
+  <div
+    class="empty-state"
+    *ngIf="solicitudes.length === 0">
+
+    <div class="empty-icon">
+      📭
+    </div>
+
+    <h2>No has realizado solicitudes aún</h2>
+
+    <p>
+      Explora trabajadores y solicita un servicio para comenzar.
+    </p>
+
+  </div>
+
+  <div
+    class="solicitud-card"
+    *ngFor="let s of solicitudes">
+
+    <div class="card-header">
+
+      <div>
+        <button
+          class="nombre-trabajador"
+          (click)="irPerfilTrabajador(s.trabajadorId)">
+          {{ s.trabajadorNombre }}
+        </button>
+
+        <span class="fecha">
+          {{ s.fechaSolicitud | date:'dd/MM/yyyy HH:mm' }}
+        </span>
+      </div>
+
+      <span
+        class="estado"
+        [ngClass]="s.estado.toLowerCase()">
+
+        {{ s.estado }}
+
+      </span>
+
+    </div>
+
+    <div class="descripcion">
+      {{ s.descripcion }}
+    </div>
+
+    <div class="info-grid">
+
+      <div class="info-item">
+        <span class="label">
+          Fecha deseada
+        </span>
+
+        <strong>
+          {{ s.fechaDeseada | date:'dd/MM/yyyy' }}
+        </strong>
+      </div>
+
+      <div class="info-item">
+        <span class="label">
+          Presupuesto
+        </span>
+
+        <strong>
+          ${{ s.presupuesto }}
+        </strong>
+      </div>
+
+      <div
+        class="info-item"
+        *ngIf="s.trabajadorTelefono">
+
+        <span class="label">
+          Teléfono del trabajador
+        </span>
+
+        <div class="telefono-whatsapp">
+          <strong>
+            {{ s.trabajadorTelefono }}
+          </strong>
+
+          <button
+            class="btn-whatsapp"
+            (click)="abrirWhatsapp(s.trabajadorTelefono!)">
+
+            <img
+              src="/images/WhatsApp.png"
+              alt="WhatsApp">
+
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

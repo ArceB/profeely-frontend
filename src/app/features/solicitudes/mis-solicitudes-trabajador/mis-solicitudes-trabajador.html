@@ -1,0 +1,138 @@
+<section class="solicitudes-page">
+
+  <div class="header">
+    <h1>Mis solicitudes</h1>
+    <p>
+      Administra las solicitudes recibidas y mantén comunicación con tus clientes.
+    </p>
+  </div>
+
+  <div
+    class="empty-state"
+    *ngIf="solicitudes.length === 0">
+
+    <div class="empty-icon">
+      📩
+    </div>
+
+    <h2>No tienes solicitudes aún</h2>
+
+    <p>
+      Cuando un cliente solicite uno de tus servicios aparecerá aquí.
+    </p>
+
+  </div>
+
+  <div
+    class="solicitud-card"
+    *ngFor="let solicitud of solicitudes">
+
+    <div class="card-header">
+
+      <div>
+        <h2>
+          {{ solicitud.clienteNombre }}
+        </h2>
+
+        <span class="fecha">
+          {{ solicitud.fechaSolicitud | date:'dd/MM/yyyy HH:mm' }}
+        </span>
+      </div>
+
+      <span
+        class="estado"
+        [ngClass]="solicitud.estado.toLowerCase()">
+
+        {{ solicitud.estado }}
+
+      </span>
+
+    </div>
+
+    <div class="descripcion">
+      {{ solicitud.descripcion }}
+    </div>
+
+    <div class="info-grid">
+
+      <div class="info-item">
+        <span class="label">
+          Fecha deseada
+        </span>
+
+        <strong>
+          {{ solicitud.fechaDeseada | date:'dd/MM/yyyy' }}
+        </strong>
+      </div>
+
+      <div class="info-item">
+        <span class="label">
+          Presupuesto
+        </span>
+
+        <strong>
+          ${{ solicitud.presupuesto }}
+        </strong>
+      </div>
+
+      <div
+        class="info-item"
+        *ngIf="solicitud.clienteTelefono">
+
+        <span class="label">
+          Teléfono
+        </span>
+
+        <div class="telefono-whatsapp">
+          <strong>
+            {{ solicitud.trabajadorTelefono }}
+          </strong>
+
+          <button
+            class="btn-whatsapp"
+            (click)="abrirWhatsapp(solicitud.trabajadorTelefono!)">
+
+            <img
+              src="/images/WhatsApp.png"
+              alt="WhatsApp">
+
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="acciones">
+
+      <button
+        class="btn aceptar"
+        *ngIf="solicitud.estado === 'PENDIENTE'"
+        (click)="aceptarSolicitud(solicitud.id)">
+
+        ✅ Aceptar
+
+      </button>
+
+      <button
+        class="btn rechazar"
+        *ngIf="solicitud.estado === 'PENDIENTE'"
+        (click)="rechazarSolicitud(solicitud.id)">
+
+        ❌ Rechazar
+
+      </button>
+
+      <button
+        class="btn finalizar"
+        *ngIf="solicitud.estado === 'ACEPTADA'"
+        (click)="finalizarSolicitud(solicitud.id)">
+
+        🆗 Finalizar servicio
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>

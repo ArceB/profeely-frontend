@@ -1,0 +1,177 @@
+<section class="completar-page">
+
+  <div class="header">
+
+    <h1>Completar perfil profesional</h1>
+
+    <p>
+      Mantén tu información actualizada para que los clientes
+      puedan encontrarte y conocer mejor tus servicios.
+    </p>
+
+  </div>
+
+  <div class="perfil-card">
+
+    <div class="card">
+      <div class="foto-section">
+
+        <div class="foto-wrapper">
+
+          <img
+            *ngIf="trabajador?.fotoPerfil"
+            [src]="trabajador?.fotoPerfil"
+            alt="Foto de perfil"
+            class="foto-perfil">
+
+          <div
+            *ngIf="!trabajador?.fotoPerfil"
+            class="avatar-perfil">
+
+            {{ trabajador?.nombre?.charAt(0) || 'T' }}
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-camara"
+            (click)="inputFoto.click()">
+
+      <span class="material-icons">
+        photo_camera
+      </span>
+
+          </button>
+
+          <input
+            #inputFoto
+            type="file"
+            accept="image/*"
+            hidden
+            (change)="seleccionarArchivo($event)">
+
+        </div>
+
+      </div>
+
+      <div class="campo">
+        <h2 class="seccion-titulo">
+          Información personal
+        </h2>
+
+        <div class="form-grid">
+
+          <div class="campo">
+            <label>Nombre</label>
+            <input
+              type="text"
+              [(ngModel)]="nombre">
+          </div>
+
+          <div class="campo">
+            <label>Apellido</label>
+            <input
+              type="text"
+              [(ngModel)]="apellido">
+          </div>
+
+          <div class="campo">
+            <label>Teléfono</label>
+            <input
+              type="text"
+              [(ngModel)]="telefono">
+          </div>
+
+          <div class="campo">
+            <label>Correo electrónico</label>
+            <input
+              type="email"
+              [value]="email"
+              disabled>
+          </div>
+
+        </div>
+    </div>
+
+      <div class="card">
+        <h2 class="seccion-titulo">
+          Información profesional
+        </h2>
+      </div>
+
+      <div class="campo">
+        <label>Descripción profesional</label>
+
+        <textarea
+          rows="6"
+          [(ngModel)]="descripcion"
+          placeholder="Cuéntales a los clientes quién eres, qué servicios ofreces y tu experiencia.">
+      </textarea>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="campo">
+          <label>Años de experiencia</label>
+
+          <input
+            type="number"
+            min="0"
+            [(ngModel)]="aniosExperiencia">
+        </div>
+
+        <div class="campo">
+          <label>Alcaldía</label>
+
+          <select [(ngModel)]="alcaldiaId">
+
+            <option [ngValue]="0">
+              Selecciona una alcaldía
+            </option>
+
+            <option
+              *ngFor="let alcaldia of alcaldias"
+              [ngValue]="alcaldia.id">
+
+              {{ alcaldia.nombre }}
+
+            </option>
+
+          </select>
+        </div>
+
+      </div>
+
+      <div class="campo" style="margin-top: 25px;">
+        <label>Especialidades</label>
+        <div class="especialidades-grid">
+          <label class="especialidad-item" *ngFor="let e of especialidades">
+            <input
+              type="checkbox"
+              [checked]="especialidadesSeleccionadas.includes(e.id)"
+              (change)="toggleEspecialidad(e.id)">
+            <span>{{ e.nombre }}</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="acciones">
+
+        <button
+          class="btn-guardar"
+          (click)="guardar()"
+          [disabled]="cargando">
+
+          {{
+            cargando
+              ? 'Guardando...'
+              : 'Guardar cambios'
+          }}
+
+        </button>
+      </div>
+    </div>
+      </div>
+
+
+</section>

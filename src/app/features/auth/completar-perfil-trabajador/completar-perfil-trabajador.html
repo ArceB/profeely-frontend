@@ -1,0 +1,96 @@
+<div
+  class="toast"
+  *ngIf="errorMsg"
+  (click)="errorMsg = ''">
+
+  <span class="toast-icon">⚠️</span>
+
+  <span style="white-space: pre-line;">
+    {{ errorMsg }}
+  </span>
+
+</div>
+
+<div class="registro-layout">
+
+  <!-- FORMULARIO -->
+
+  <div class="registro-left">
+    <div class="registro-card">
+
+      <h1>Completa tu perfil profesional</h1>
+
+      <p class="registro-subtitle">
+        Cuéntales a los clientes sobre tu experiencia y comienza a recibir solicitudes.
+      </p>
+
+      <div class="campo">
+        <label>Descripción profesional</label>
+
+        <textarea
+          rows="5"
+          [(ngModel)]="descripcion"
+          placeholder="Describe tus servicios, experiencia y habilidades">
+    </textarea>
+      </div>
+
+      <div class="campo">
+        <label>Años de experiencia</label>
+
+        <input
+          type="number"
+          min="0"
+          [(ngModel)]="aniosExperiencia">
+      </div>
+
+      <div class="campo">
+        <label>Alcaldía</label>
+
+        <select [(ngModel)]="alcaldiaId">
+
+          <option [ngValue]="0">
+            Selecciona una alcaldía
+          </option>
+
+          <option
+            *ngFor="let alcaldia of alcaldias"
+            [ngValue]="alcaldia.id">
+
+            {{ alcaldia.nombre }}
+
+          </option>
+
+        </select>
+      </div>
+
+      <button
+        class="btn-guardar"
+        (click)="guardar()"
+        [disabled]="cargando">
+
+        {{ cargando ? 'Guardando...' : 'Continuar' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- PANEL DERECHO -->
+
+  <div class="registro-right">
+    <div class="registro-right-content">
+
+      <h2>
+        Convierte tu experiencia en nuevas oportunidades.
+      </h2>
+
+      <ul>
+        <li>✓ Muestra tu experiencia profesional</li>
+        <li>✓ Recibe solicitudes de clientes y empresas</li>
+        <li>✓ Construye tu reputación en Profeely</li>
+        <li>✓ Obtén verificaciones y más visibilidad</li>
+      </ul>
+    </div>
+  </div>
+</div>

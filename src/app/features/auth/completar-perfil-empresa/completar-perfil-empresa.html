@@ -1,0 +1,92 @@
+<div
+  class="toast"
+  *ngIf="errorMsg"
+  (click)="errorMsg = ''">
+
+  <span class="toast-icon">⚠️</span>
+
+  <span style="white-space: pre-line;">
+    {{ errorMsg }}
+  </span>
+
+</div>
+
+<div class="registro-layout">
+
+  <!-- FORMULARIO -->
+  <div class="registro-left">
+
+    <div class="registro-card">
+
+      <h1>Completa tu perfil de empresa</h1>
+
+      <p class="registro-subtitle">
+        Cuéntales a tus clientes sobre tu empresa.
+      </p>
+
+      <div class="campo">
+        <label>Nombre comercial</label>
+
+        <input
+          type="text"
+          [(ngModel)]="nombreComercial">
+      </div>
+
+      <div class="campo">
+        <label>RFC</label>
+
+        <input
+          type="text"
+          [(ngModel)]="rfc">
+      </div>
+
+      <div class="campo">
+        <label>Descripción (opcional)</label>
+
+        <textarea
+          rows="4"
+          [(ngModel)]="descripcion">
+        </textarea>
+      </div>
+
+      <div class="campo">
+        <label>Sitio web (opcional)</label>
+
+        <input
+          type="text"
+          [(ngModel)]="sitioWeb">
+      </div>
+
+      <button
+        class="btn-guardar"
+        (click)="guardar()"
+        [disabled]="cargando">
+
+        {{ cargando ? 'Guardando...' : 'Finalizar registro' }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- PANEL DERECHO -->
+  <div class="registro-right">
+
+    <div class="registro-right-content">
+
+      <h2>
+        Tu empresa estará visible para miles de clientes.
+      </h2>
+
+      <ul>
+        <li>✓ Publica tus servicios</li>
+        <li>✓ Recibe solicitudes</li>
+        <li>✓ Construye tu reputación</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</div>

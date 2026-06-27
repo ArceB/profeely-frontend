@@ -1,0 +1,238 @@
+.solicitudes-page {
+    background: #f8fafc;
+    min-height: 100vh;
+    padding: 40px;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+/* ===== HEADER ===== */
+
+.header {
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    color: #023047;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #64748b;
+    margin: 0;
+}
+
+/* ===== CARD ===== */
+
+.solicitud-card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.solicitud-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.card-header h2 {
+    color: #023047;
+    margin: 0 0 6px;
+}
+
+.fecha {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* ===== ESTADO ===== */
+
+.estado {
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.estado.pendiente  { background: #fff7ed; color: #fb8500; }
+.estado.aceptada   { background: #ecfdf5; color: #16a34a; }
+.estado.rechazada  { background: #fef2f2; color: #dc2626; }
+.estado.finalizada { background: #e0f2fe; color: #0284c7; }
+
+/* ===== DESCRIPCIÓN ===== */
+
+.descripcion {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 16px;
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* ===== INFO GRID ===== */
+
+.info-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+/* ===== WHATSAPP ===== */
+
+.telefono-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-whatsapp {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #25d366;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.08);
+    background: #1ebe5d;
+}
+
+.btn-whatsapp img {
+    width: 18px;
+    height: 18px;
+}
+
+/* ===== ACCIONES ===== */
+
+.acciones {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 24px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.aceptar  { background: #16a34a; color: white; }
+.rechazar { background: #dc2626; color: white; }
+.finalizar { background: #219ebc; color: white; }
+
+/* ===== EMPTY STATE ===== */
+
+.empty-state {
+    background: white;
+    border-radius: 24px;
+    padding: 70px 40px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.empty-state h2 {
+    color: #023047;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    color: #64748b;
+    margin: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 700px) {
+    .solicitudes-page {
+        padding: 20px 16px;
+    }
+
+    .header h1 {
+        font-size: 1.6rem;
+    }
+
+    .solicitud-card {
+        padding: 20px 18px;
+        border-radius: 18px;
+    }
+
+    .solicitud-card:hover {
+        transform: none;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .estado {
+        align-self: flex-start;
+    }
+
+    .info-grid {
+        gap: 16px;
+    }
+
+    .acciones {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .empty-state {
+        padding: 50px 24px;
+    }
+}

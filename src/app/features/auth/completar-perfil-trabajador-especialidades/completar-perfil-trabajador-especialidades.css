@@ -1,0 +1,237 @@
+.registro-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f8fafc;
+}
+
+.registro-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    background: #ffffff;
+    overflow-y: auto;
+}
+
+.registro-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    background: linear-gradient(
+            135deg,
+            #023047 0%,
+            #219ebc 55%,
+            #ffb703 140%
+    );
+    color: white;
+}
+
+/* ===== CARD ===== */
+
+.registro-card {
+    width: 100%;
+    max-width: 700px;
+}
+
+.registro-card h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #023047;
+    margin-bottom: 12px;
+}
+
+.registro-subtitle {
+    color: #fb8500;
+    margin-bottom: 35px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* ===== ESPECIALIDADES ===== */
+
+.especialidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.especialidad-card {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(2, 48, 71, 0.06);
+}
+
+.especialidad-card:hover {
+    transform: translateY(-4px);
+    border-color: #fb8500;
+    box-shadow: 0 12px 25px rgba(251, 133, 0, 0.18);
+}
+
+.especialidad-card.selected {
+    background: rgba(255, 183, 3, 0.12);
+    border-color: #ffb703;
+    box-shadow: 0 12px 30px rgba(255, 183, 3, 0.25);
+}
+
+.especialidad-card h3 {
+    margin: 0 0 10px;
+    color: #023047;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.especialidad-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+/* ===== BOTÓN ===== */
+
+.btn-guardar {
+    margin-top: 2rem;
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 14px;
+    background: #ffb703;
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.btn-guardar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(251, 133, 0, 0.3);
+}
+
+.btn-guardar:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ===== PANEL DERECHO ===== */
+
+.registro-right-content {
+    max-width: 450px;
+}
+
+.registro-right-content h2 {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin-bottom: 35px;
+}
+
+.registro-right-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.registro-right-content li {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    opacity: 0.95;
+}
+
+/* ===== ERROR ===== */
+
+.error {
+    background: #fff7ed;
+    color: #c2410c;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #fdba74;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1000px) {
+    .registro-layout {
+        grid-template-columns: 1fr;
+        min-height: 100vh;
+    }
+
+    .registro-right {
+        display: none;
+    }
+
+    .registro-left {
+        padding: 40px 30px;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .registro-card {
+        max-width: 100%;
+    }
+
+    .especialidades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .registro-layout {
+        min-height: 100svh; /* svh evita el salto de barra del navegador móvil */
+    }
+
+    .registro-left {
+        min-height: 100svh;
+        padding: 28px 18px;
+        align-items: flex-start;
+        box-sizing: border-box;
+    }
+
+    .registro-card h1 {
+        font-size: 1.5rem;
+    }
+
+    .registro-subtitle {
+        margin-bottom: 24px;
+        font-size: 0.95rem;
+    }
+
+    .especialidades {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .especialidad-card {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .especialidad-card h3 {
+        font-size: 0.95rem;
+    }
+
+    .especialidad-card p {
+        font-size: 0.85rem;
+    }
+
+    .btn-guardar {
+        margin-top: 1.5rem;
+        padding: 0.9rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .especialidades {
+        grid-template-columns: 1fr;
+    }
+
+    .registro-card h1 {
+        font-size: 1.3rem;
+    }
+}

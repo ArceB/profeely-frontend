@@ -1,0 +1,378 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    font-family: Inter, 'Segoe UI', sans-serif;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.registro-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* =========================
+   LADO IZQUIERDO
+========================= */
+.registro-left {
+    background: #f4f7fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+    overflow-y: auto;
+}
+
+.registro-card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #e7edf4;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.registro-card h1 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #023047;
+}
+
+.registro-subtitle {
+    margin: 0 0 32px;
+    color: #8a96a3;
+    font-size: 0.95rem;
+}
+
+/* =========================
+   CAMPOS
+========================= */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #023047;
+}
+
+.campo input {
+    border: 1.5px solid #dce4ed;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: #023047;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.campo input:focus {
+    border-color: #219ebc;
+}
+
+.campo input.error {
+    border-color: #e63946;
+}
+
+.input-password-wrap {
+    position: relative;
+}
+
+.input-password-wrap input {
+    padding-right: 44px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    line-height: 1;
+}
+
+/* =========================
+   TIPO DE CUENTA
+========================= */
+.roles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.rol-card {
+    border: 2px solid #e7edf4;
+    background: white;
+    border-radius: 14px;
+    padding: 18px 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.rol-card:hover {
+    border-color: #fb8500;
+}
+
+.rol-card span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #023047;
+}
+
+.rol-card.selected {
+    background: #fff4ea;
+    border-color: #fb8500;
+}
+
+.rol-card.selected span {
+    color: #fb8500;
+}
+
+/* =========================
+   BOTÓN
+========================= */
+.btn-registrar {
+    width: 100%;
+    background: #fb8500;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.btn-registrar:hover:not(:disabled) {
+    background: #e97800;
+}
+
+.btn-registrar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================
+   LINK A LOGIN
+========================= */
+.login-link {
+    text-align: center;
+    margin: 20px 0 0;
+    font-size: 0.9rem;
+    color: #8a96a3;
+}
+
+.login-link a {
+    color: #fb8500;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   LADO DERECHO (DECORATIVO)
+========================= */
+.registro-right {
+    background: linear-gradient(
+            145deg,
+            #023047 0%,
+            #219ebc 100%
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.registro-right::before {
+    content: '';
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: rgba(251, 133, 0, 0.15);
+    top: -80px;
+    right: -80px;
+}
+
+.registro-right::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255, 183, 3, 0.1);
+    bottom: 40px;
+    left: -60px;
+}
+
+.registro-right-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    max-width: 380px;
+}
+
+.brand {
+    margin-bottom: 40px;
+}
+
+.brand-logo {
+    height: 60px;
+    filter: brightness(0) invert(1);
+    cursor: pointer;
+}
+
+.registro-right-content h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 32px;
+    color: white;
+}
+
+.beneficios {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.beneficios li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.beneficio-icon {
+    background: #fb8500;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* =========================
+   TOAST
+========================= */
+.toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    background: #e63946;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(230, 57, 70, 0.3);
+    z-index: 9999;
+    cursor: pointer;
+    animation: slideIn 0.3s ease;
+}
+
+.toast-icon {
+    font-size: 1.1rem;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .registro-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .registro-right {
+        display: none;
+    }
+
+    .registro-left {
+        padding: 32px 20px;
+        align-items: flex-start;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .registro-card {
+        padding: 28px 20px;
+    }
+
+    .roles {
+        grid-template-columns: 1fr;
+    }
+
+    .toast {
+        top: 16px;
+        right: 16px;
+        left: 16px;
+    }
+}

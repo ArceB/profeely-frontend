@@ -1,0 +1,392 @@
+
+
+<section class="landing">
+  <section class="hero-modern">
+
+    <div class="hero-left">
+
+      <h1>
+        Conecta. Confía.
+        <br>
+        <span>Contrata.</span>
+      </h1>
+
+      <p>
+        Encuentra trabajadores verificados para tu hogar
+        o negocio en cuestión de minutos.
+      </p>
+
+      <div class="buscador">
+
+        <div class="campo">
+
+          <label>
+            ¿Qué servicio necesitas?
+          </label>
+
+          <select [(ngModel)]="especialidadSeleccionada">
+
+            <option value="">
+              Selecciona una especialidad
+            </option>
+
+            <option
+              *ngFor="let especialidad of especialidades"
+              [value]="especialidad.id">
+
+              {{ especialidad.nombre }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="campo">
+
+          <label>
+            ¿Dónde?
+          </label>
+
+          <select [(ngModel)]="alcaldiaSeleccionada">
+
+            <option value="">
+              Selecciona una alcaldía
+            </option>
+
+            <option
+              *ngFor="let alcaldia of alcaldias"
+              [value]="alcaldia.id">
+
+              {{ alcaldia.nombre }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <button (click)="buscarLanding()">
+          Buscar
+        </button>
+
+      </div>
+
+      <div class="hero-stats">
+
+        <div>
+          <span class="stat-icon">👥</span>
+          <div class="stat-text">
+            <strong>500+</strong>
+            <span>Trabajadores</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="stat-icon">📍</span>
+          <div class="stat-text">
+            <strong>16</strong>
+            <span>Alcaldías</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="stat-icon">⭐</span>
+          <div class="stat-text">
+            <strong>1000+</strong>
+            <span>Servicios realizados</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="hero-right">
+
+      <img
+        src="images/trabajadores.png"
+        alt="Trabajadores">
+
+    </div>
+
+  </section>
+
+  <!-- Separador naranja -->
+  <div class="hero-wave"></div>
+
+  <!-- Galería + Quiénes somos en la misma fila -->
+  <div class="gallery-about-row">
+
+    <div class="hero-gallery">
+
+      <img
+        src="images/trabajadores2.png"
+        alt="Trabajo">
+
+      <img
+        src="images/trabajadores3.png"
+        alt="Trabajo">
+
+    </div>
+
+    <div class="about-inline">
+
+      <h2>¿Quiénes somos?</h2>
+
+      <h3>
+        Una comunidad confiable de oficios calificados
+      </h3>
+
+      <p>
+        En Profeely creemos en el poder del trabajo bien hecho.
+        Somos una plataforma que conecta personas con trabajadores
+        expertos en construcción, plomería, electricidad, pintura,
+        mantenimiento y mucho más.
+      </p>
+
+    </div>
+
+  </div>
+
+  <section class="servicios">
+
+    <h2>¿Qué hacemos?</h2>
+
+    <h3>
+      Te ayudamos a encontrar al profesional ideal, sin complicaciones.
+    </h3>
+
+    <p>
+      Busca trabajadores verificados, compara perfiles y encuentra
+      al profesional que necesitas de forma fácil y segura.
+    </p>
+
+    <div class="cards">
+
+      <div class="card-servicio">
+        🧱
+        <span>Albañilería</span>
+      </div>
+
+      <div class="card-servicio">
+        ⚡
+        <span>Electricidad</span>
+      </div>
+
+      <div class="card-servicio">
+        🚿
+        <span>Plomería</span>
+      </div>
+
+      <div class="card-servicio">
+        🎨
+        <span>Pintura</span>
+      </div>
+
+      <div class="card-servicio">
+        🌳
+        <span>Jardinería</span>
+      </div>
+
+      <div class="card-servicio">
+        🪚
+        <span>Carpintería</span>
+      </div>
+
+      <div class="card-servicio">
+        🪟
+        <span>Vidrio y aluminio</span>
+      </div>
+
+      <div class="card-servicio">
+        ➕
+        <span>Y mucho más</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="timeline-section">
+
+    <h2>
+      Simple y directo. Así funciona Profeely
+    </h2>
+
+    <div class="timeline">
+
+      <div class="timeline-step">
+        <div class="timeline-number">1</div>
+
+        <h3>Explora</h3>
+
+        <p>
+          Encuentra profesionales por especialidad o ubicación.
+        </p>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-number">2</div>
+
+        <h3>Conecta</h3>
+
+        <p>
+          Revisa perfiles, experiencia y calificaciones.
+        </p>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-number">3</div>
+
+        <h3>Contrata</h3>
+
+        <p>
+          Solicita el servicio que necesitas con confianza.
+        </p>
+      </div>
+
+      <div class="timeline-step">
+        <div class="timeline-number">4</div>
+
+        <h3>Evalúa</h3>
+
+        <p>
+          Comparte tu experiencia y ayuda a otros usuarios.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="faq-section">
+
+    <h2>
+      ¿Tienes dudas? Aquí algunas respuestas
+    </h2>
+
+    <div class="faq-item">
+
+      <div
+        class="faq-question"
+        (click)="toggleFaq(0)">
+
+      <span>
+        ¿Cómo sé que los trabajadores son confiables?
+      </span>
+
+        <span>
+        {{ activeFaq === 0 ? '−' : '+' }}
+      </span>
+
+      </div>
+
+      <div
+        class="faq-answer"
+        *ngIf="activeFaq === 0">
+
+        Todos los perfiles pasan por un proceso de
+        verificación y cuentan con calificaciones
+        de otros usuarios.
+
+      </div>
+
+    </div>
+
+    <div class="faq-item">
+
+      <div
+        class="faq-question"
+        (click)="toggleFaq(1)">
+
+      <span>
+        ¿Profeely cobra por el uso?
+      </span>
+
+        <span>
+        {{ activeFaq === 1 ? '−' : '+' }}
+      </span>
+
+      </div>
+
+      <div
+        class="faq-answer"
+        *ngIf="activeFaq === 1">
+
+        Registrarte y buscar trabajadores es
+        completamente gratis. Los pagos se acuerdan
+        directamente con el trabajador.
+
+      </div>
+
+    </div>
+
+    <div class="faq-item">
+
+      <div
+        class="faq-question"
+        (click)="toggleFaq(2)">
+
+      <span>
+        ¿Puedo dejar una reseña?
+      </span>
+
+        <span>
+        {{ activeFaq === 2 ? '−' : '+' }}
+      </span>
+
+      </div>
+
+      <div
+        class="faq-answer"
+        *ngIf="activeFaq === 2">
+
+        Sí. Después de contratar un servicio,
+        podrás calificar y comentar tu experiencia.
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+
+    <div class="footer-content">
+
+      <h2 class="footer-logo"
+          routerLink="/">
+        Profeely
+      </h2>
+
+      <p class="footer-description">
+        Conectamos personas con trabajadores de confianza para hacer
+        más fácil la contratación de servicios para el hogar y negocios.
+      </p>
+
+      <div class="footer-links">
+
+        <a href="#">
+          Términos y condiciones
+        </a>
+
+        <a href="#">
+          Política de privacidad
+        </a>
+
+        <a href="#">
+          Contacto
+        </a>
+
+      </div>
+
+      <p class="footer-copy">
+        © 2026 Profeely. Todos los derechos reservados.
+      </p>
+
+    </div>
+
+  </footer>
+
+</section>

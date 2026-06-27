@@ -1,0 +1,99 @@
+<section class="favoritos-page">
+
+  <div class="header">
+    <h1>Mis favoritos</h1>
+
+    <p>
+      Guarda a los trabajadores que más te interesen para encontrarlos fácilmente.
+    </p>
+  </div>
+
+  <div
+    class="empty-state"
+    *ngIf="favoritos.length === 0">
+
+    <div class="empty-icon">
+      🤍
+    </div>
+
+    <h2>No tienes favoritos todavía</h2>
+
+    <p>
+      Explora trabajadores y guarda los perfiles que más te interesen.
+    </p>
+
+  </div>
+
+  <div
+    class="trabajadores-list"
+    *ngIf="favoritos.length > 0">
+
+    <div
+      class="trabajador-card"
+      *ngFor="let favorito of favoritos">
+
+      <div
+        class="foto"
+        [routerLink]="['/trabajadores', favorito.trabajadorId]">
+
+        <img
+          *ngIf="favorito.fotoPerfil"
+          [src]="favorito.fotoPerfil">
+
+        <div
+          class="avatar"
+          *ngIf="!favorito.fotoPerfil">
+
+          {{ favorito.nombre.charAt(0) }}
+
+        </div>
+
+      </div>
+
+      <div class="info">
+
+        <h2>
+          {{ favorito.nombre }}
+          {{ favorito.apellido }}
+        </h2>
+
+        <div class="rating">
+          ⭐ {{ favorito.calificacionPromedio }}
+          <span>
+            ({{ favorito.totalCalificaciones }})
+          </span>
+        </div>
+
+        <p class="ubicacion">
+          📍 {{ favorito.alcaldia }}
+        </p>
+
+      </div>
+
+      <div class="acciones">
+
+        <div class="favorito-btn">
+          <button
+            class="btn-favorito"
+            (click)="eliminarFavorito(favorito.trabajadorId)">
+
+            🩷
+
+          </button>
+        </div>
+
+        <button
+          class="btn-perfil"
+          [routerLink]="['/trabajadores', favorito.trabajadorId]">
+
+          Ver perfil
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

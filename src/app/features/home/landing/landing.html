@@ -1,0 +1,9 @@
+<app-header></app-header>
+
+<app-dashboard-trabajador
+  *ngIf="esTrabajador(); else landingPublico">
+</app-dashboard-trabajador>
+
+<ng-template #landingPublico>
+  <app-landing-public></app-landing-public>
+</ng-template>

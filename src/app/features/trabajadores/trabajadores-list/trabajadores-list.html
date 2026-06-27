@@ -1,0 +1,202 @@
+<section class="trabajadores-page">
+
+  <div class="resultados-header">
+
+    <h1>
+      {{ titulo }}
+    </h1>
+
+  </div>
+
+  <div
+    class="filtros-sugerencia"
+    *ngIf="mostrarSugerenciaAlcaldias">
+
+    <h3>
+      {{ subtitulo }}
+    </h3>
+
+    <div class="chips-filtros">
+
+      <button
+        *ngFor="let alcaldia of alcaldias.slice(0,3)"
+        (click)="seleccionarAlcaldia(alcaldia.id)">
+
+        {{ alcaldia.nombre }}
+
+      </button>
+
+      <button
+        class="btn-ver-mas"
+        (click)="abrirModalAlcaldias()">
+
+        Ver más →
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <div
+    class="filtros-sugerencia"
+    *ngIf="mostrarSugerenciaEspecialidades">
+
+    <h3>
+      {{ subtitulo }}
+    </h3>
+
+    <div class="chips-filtros">
+
+      <button
+        *ngFor="let especialidad of especialidades.slice(0,3)"
+        (click)="seleccionarEspecialidad(especialidad.id)">
+
+        {{ especialidad.nombre }}
+
+      </button>
+
+      <button
+        class="btn-ver-mas"
+        (click)="abrirModalEspecialidades()">
+
+        Ver más →
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <div
+    class="modal-overlay"
+    *ngIf="mostrarModalAlcaldias"
+    (click)="cerrarModalAlcaldias()">
+    <div class="modal"
+         (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h2>Buscar alcaldía</h2>
+          <p>Selecciona dónde necesitas el servicio</p>
+        </div>
+        <button (click)="cerrarModalAlcaldias()">
+          ✕
+        </button>
+      </div>
+      <div class="modal-lista">
+        <button
+          *ngFor="let alcaldia of alcaldias"
+          (click)="seleccionarAlcaldia(alcaldia.id)">
+
+          {{ alcaldia.nombre }}
+
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="modal-overlay"
+    *ngIf="mostrarModalEspecialidades"
+    (click)="cerrarModalEspecialidades()">
+
+    <div class="modal"
+         (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>
+          Buscar especialidad
+        </h2>
+        <button (click)="cerrarModalEspecialidades()">
+          ✕
+        </button>
+      </div>
+      <div class="modal-lista">
+        <button
+          *ngFor="let especialidad of especialidades"
+          (click)="seleccionarEspecialidad(especialidad.id)">
+
+          {{ especialidad.nombre }}
+
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="trabajadores-list">
+    <div
+      class="trabajador-card"
+      *ngFor="let trabajador of trabajadores">
+
+      <div class="foto" [routerLink]="['/trabajadores', trabajador.id]">
+
+        <img
+          *ngIf="trabajador.fotoPerfil"
+          [src]="trabajador.fotoPerfil"
+          [alt]="trabajador.nombre">
+
+        <div
+          class="avatar"
+          *ngIf="!trabajador.fotoPerfil">
+
+          {{ trabajador.nombre.charAt(0) }}
+
+        </div>
+
+      </div>
+
+      <div class="info">
+
+        <h2>
+          {{ trabajador.nombre }}
+          {{ trabajador.apellido }}
+        </h2>
+
+        <p class="ubicacion">
+          📍 {{ trabajador.alcaldia }}
+        </p>
+
+        <p class="descripcion">
+          {{ trabajador.descripcion }}
+        </p>
+
+        <div class="chips">
+
+          <span
+            class="chip"
+            *ngFor="let especialidad of trabajador.especialidades">
+
+            {{ especialidad.nombre }}
+
+          </span>
+
+        </div>
+
+        <div class="meta">
+
+          <span>
+            {{ trabajador.aniosExperiencia }}
+            años de experiencia
+          </span>
+
+          <span *ngIf="trabajador.verificado">
+            ✓ Verificado
+          </span>
+        </div>
+      </div>
+
+      <div class="acciones">
+
+        <div class="rating">
+          ⭐
+          {{ trabajador.calificacionPromedio }}
+        </div>
+
+        <button
+          [routerLink]="['/trabajadores', trabajador.id]">
+          Ver perfil
+        </button>
+      </div>
+    </div>
+  </div>
+
+</section>

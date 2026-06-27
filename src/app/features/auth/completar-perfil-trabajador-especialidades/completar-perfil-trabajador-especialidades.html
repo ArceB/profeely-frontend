@@ -1,0 +1,58 @@
+<div class="registro-layout">
+  <div class="registro-left">
+    <div class="registro-card">
+      <h1>Selecciona tus especialidades</h1>
+      <p class="registro-subtitle">
+        Elige los servicios que ofreces.
+      </p>
+      <div
+        class="error"
+        *ngIf="errorMsg">
+
+        {{ errorMsg }}
+
+      </div>
+      <div class="especialidades">
+
+        <div
+          *ngFor="let especialidad of especialidades"
+          class="especialidad-card"
+          [class.selected]="estaSeleccionada(especialidad.id)"
+          (click)="toggleEspecialidad(especialidad.id)">
+
+          <h3>{{ especialidad.nombre }}</h3>
+
+          <p>{{ especialidad.descripcion }}</p>
+        </div>
+      </div>
+
+      <button
+        class="btn-guardar"
+        (click)="guardar()"
+        [disabled]="cargando">
+
+        {{ cargando ? 'Guardando...' : 'Finalizar registro' }}
+
+      </button>
+
+    </div>
+  </div>
+
+  <div class="registro-right">
+    <div class="registro-right-content">
+
+      <h2>
+        Selecciona las áreas en las que eres experto.
+      </h2>
+
+      <ul>
+        <li>✓ Aparecerás en las búsquedas</li>
+        <li>✓ Los clientes sabrán qué servicios ofreces</li>
+        <li>✓ Podrás recibir solicitudes de trabajo</li>
+      </ul>
+
+    </div>
+
+  </div>
+
+</div>
